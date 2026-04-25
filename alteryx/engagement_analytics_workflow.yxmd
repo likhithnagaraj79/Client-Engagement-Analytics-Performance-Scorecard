@@ -1,0 +1,463 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AlteryxDocument yxmdVer="2022.1">
+  <Nodes>
+
+    <!-- ==================== INPUT TOOLS ==================== -->
+
+    <Node ToolID="1">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.DbFileInput.DbFileInput">
+        <Position x="54" y="102" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <File RecordLimit="" SearchSubDirs="False" FileFormat="0">../data/raw/timesheet_data.csv</File>
+          <FormatSpecificOptions>
+            <FirstRowData>False</FirstRowData>
+            <FieldLen>254</FieldLen>
+            <Delimeter>,</Delimeter>
+            <AllowEmbeddedNewlines>True</AllowEmbeddedNewlines>
+            <HeaderRow>True</HeaderRow>
+            <CodePage>28591</CodePage>
+          </FormatSpecificOptions>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name>Timesheet Data Input</Name>
+          <DefaultAnnotationText>Read weekly timesheet records from consultants across all active engagements</DefaultAnnotationText>
+        </Annotation>
+      </Properties>
+    </Node>
+
+    <Node ToolID="2">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.DbFileInput.DbFileInput">
+        <Position x="54" y="222" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <File RecordLimit="" SearchSubDirs="False" FileFormat="0">../data/raw/crm_data.csv</File>
+          <FormatSpecificOptions>
+            <FirstRowData>False</FirstRowData>
+            <FieldLen>254</FieldLen>
+            <Delimeter>,</Delimeter>
+            <AllowEmbeddedNewlines>True</AllowEmbeddedNewlines>
+            <HeaderRow>True</HeaderRow>
+            <CodePage>28591</CodePage>
+          </FormatSpecificOptions>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name>CRM Data Input</Name>
+          <DefaultAnnotationText>Read engagement metadata, budgets, timelines and client satisfaction from CRM system</DefaultAnnotationText>
+        </Annotation>
+      </Properties>
+    </Node>
+
+    <Node ToolID="3">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.DbFileInput.DbFileInput">
+        <Position x="54" y="342" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <File RecordLimit="" SearchSubDirs="False" FileFormat="0">../data/raw/resource_allocation.csv</File>
+          <FormatSpecificOptions>
+            <FirstRowData>False</FirstRowData>
+            <FieldLen>254</FieldLen>
+            <Delimeter>,</Delimeter>
+            <AllowEmbeddedNewlines>True</AllowEmbeddedNewlines>
+            <HeaderRow>True</HeaderRow>
+            <CodePage>28591</CodePage>
+          </FormatSpecificOptions>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name>Resource Allocation Input</Name>
+          <DefaultAnnotationText>Read consultant assignments, billing rates and forecast day plans from resource management tool</DefaultAnnotationText>
+        </Annotation>
+      </Properties>
+    </Node>
+
+    <!-- ==================== SUMMARIZE: Aggregate Timesheet by Engagement ==================== -->
+
+    <Node ToolID="4">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.AlteryxSummarize.AlteryxSummarize">
+        <Position x="234" y="102" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <SummarizeFields>
+            <SummarizeField field="engagement_id" action="GroupBy" rename="engagement_id" />
+            <SummarizeField field="billable_hours" action="Sum" rename="total_billable_hours" />
+            <SummarizeField field="non_billable_hours" action="Sum" rename="total_non_billable_hours" />
+            <SummarizeField field="total_hours" action="Sum" rename="total_hours" />
+            <SummarizeField field="consultant_id" action="CountDistinct" rename="total_consultants" />
+          </SummarizeFields>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name>Summarise Timesheet by Engagement</Name>
+          <DefaultAnnotationText>Roll up billable/non-billable hours and consultant headcount per engagement</DefaultAnnotationText>
+        </Annotation>
+      </Properties>
+    </Node>
+
+    <!-- ==================== FORMULA: Compute Utilisation Rate ==================== -->
+
+    <Node ToolID="5">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.AlteryxFormula.AlteryxFormula">
+        <Position x="414" y="102" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <FormulaFields>
+            <FormulaField field="utilization_rate_pct" size="8" type="Double"
+              expression="IF [total_hours] = 0 THEN 0 ELSE ROUND(([total_billable_hours] / [total_hours]) * 100, 1) ENDIF" />
+          </FormulaFields>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name>Calculate Utilisation Rate</Name>
+          <DefaultAnnotationText>Utilisation % = (Billable Hours / Total Hours) * 100</DefaultAnnotationText>
+        </Annotation>
+      </Properties>
+    </Node>
+
+    <!-- ==================== SUMMARIZE: Aggregate Resource Cost/Revenue by Engagement ==================== -->
+
+    <Node ToolID="6">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.AlteryxSummarize.AlteryxSummarize">
+        <Position x="234" y="342" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <SummarizeFields>
+            <SummarizeField field="engagement_id" action="GroupBy" rename="engagement_id" />
+            <SummarizeField field="forecast_days_remaining" action="Sum" rename="forecast_days_remaining" />
+            <SummarizeField field="total_forecast_cost" action="Sum" rename="forecast_total_cost_usd" />
+            <SummarizeField field="total_forecast_revenue" action="Sum" rename="forecast_total_revenue_usd" />
+            <SummarizeField field="actual_days_to_date" action="Sum" rename="total_actual_days" />
+            <SummarizeField field="cost_rate_per_day_usd" action="Avg" rename="avg_cost_rate_usd" />
+            <SummarizeField field="bill_rate_per_day_usd" action="Avg" rename="avg_bill_rate_usd" />
+          </SummarizeFields>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name>Summarise Resource Costs by Engagement</Name>
+          <DefaultAnnotationText>Aggregate forecast costs, revenues and average rates per engagement</DefaultAnnotationText>
+        </Annotation>
+      </Properties>
+    </Node>
+
+    <!-- ==================== JOIN MULTIPLE: Merge All Three Sources ==================== -->
+
+    <Node ToolID="7">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.AlteryxJoinMultiple.AlteryxJoinMultiple">
+        <Position x="594" y="222" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <NumInputs>3</NumInputs>
+          <JoinInfo connection="1">
+            <Field field="engagement_id" />
+          </JoinInfo>
+          <JoinInfo connection="2">
+            <Field field="engagement_id" />
+          </JoinInfo>
+          <JoinInfo connection="3">
+            <Field field="engagement_id" />
+          </JoinInfo>
+          <JoinType>Inner</JoinType>
+          <OutputDuplicates>False</OutputDuplicates>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name>Join Multiple — Merge 3 Sources</Name>
+          <DefaultAnnotationText>Inner join on engagement_id: timesheet aggregates + CRM metadata + resource cost forecasts</DefaultAnnotationText>
+        </Annotation>
+      </Properties>
+    </Node>
+
+    <!-- ==================== FORMULA: Compute Financial KPIs ==================== -->
+
+    <Node ToolID="8">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.AlteryxFormula.AlteryxFormula">
+        <Position x="774" y="222" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <FormulaFields>
+            <!-- Budget Consumption % -->
+            <FormulaField field="budget_consumed_pct" size="8" type="Double"
+              expression="IF [budget_usd] = 0 THEN 0 ELSE ROUND(([forecast_total_cost_usd] / [budget_usd]) * 100, 1) ENDIF" />
+
+            <!-- Days Overrun: positive = overrun, 0 = on or ahead of schedule -->
+            <FormulaField field="days_overrun" size="8" type="Int32"
+              expression="IF DateTimeDiff([revised_end_date], [planned_end_date], &quot;days&quot;) &gt; 0
+                          THEN DateTimeDiff([revised_end_date], [planned_end_date], &quot;days&quot;)
+                          ELSE 0 ENDIF" />
+
+            <!-- Profit Margin % (forecast basis) -->
+            <FormulaField field="profit_margin_pct" size="8" type="Double"
+              expression="IF [forecast_total_revenue_usd] = 0 THEN 0
+                          ELSE ROUND((([forecast_total_revenue_usd] - [forecast_total_cost_usd]) / [forecast_total_revenue_usd]) * 100, 1) ENDIF" />
+
+            <!-- Cost to Date -->
+            <FormulaField field="total_cost_to_date_usd" size="8" type="Double"
+              expression="[total_actual_days] * [avg_cost_rate_usd]" />
+          </FormulaFields>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name>Calculate Financial KPIs</Name>
+          <DefaultAnnotationText>Budget consumption %, days overrun, forecast profit margin, cost to date</DefaultAnnotationText>
+        </Annotation>
+      </Properties>
+    </Node>
+
+    <!-- ==================== PYTHON TOOL: Risk Score Model ==================== -->
+
+    <Node ToolID="9">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.RunCommand.RunCommand">
+        <Position x="954" y="222" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <CommandType>Python</CommandType>
+          <Script>
+import pandas as pd
+import numpy as np
+from ayx import Alteryx
+
+# Read the joined dataset passed from upstream
+df = Alteryx.read("#1")
+
+# ------------------------------------------------------------------
+# Feature Engineering for Risk Scoring
+# ------------------------------------------------------------------
+df['budget_pct']       = df['budget_consumed_pct'].fillna(0)
+df['util_gap']         = np.maximum(0, 75 - df['utilization_rate_pct'].fillna(100))
+df['csat_gap']         = np.maximum(0, 4.0 - df['client_satisfaction_score'].fillna(4.0))
+df['days_delayed']     = df['days_overrun'].fillna(0)
+df['margin_gap']       = np.maximum(0, 40 - df['profit_margin_pct'].fillna(40))
+
+# ------------------------------------------------------------------
+# Weighted Risk Score (0.0 – 1.0 scale)
+# Weights: budget over-run 35%, schedule delay 25%, CSAT 20%, util 10%, margin 10%
+# ------------------------------------------------------------------
+def compute_risk_score(row):
+    budget_risk   = min(row['budget_pct'] / 100, 1.0) * 0.35
+    schedule_risk = min(row['days_delayed'] / 120, 1.0) * 0.25
+    csat_risk     = min(row['csat_gap'] / 2.0, 1.0) * 0.20
+    util_risk     = min(row['util_gap'] / 25, 1.0) * 0.10
+    margin_risk   = min(row['margin_gap'] / 15, 1.0) * 0.10
+    return round(budget_risk + schedule_risk + csat_risk + util_risk + margin_risk, 2)
+
+df['risk_score'] = df.apply(compute_risk_score, axis=1)
+
+# ------------------------------------------------------------------
+# Risk Category Labels
+# ------------------------------------------------------------------
+def risk_category(score):
+    if score >= 0.85:
+        return 'Critical'
+    elif score >= 0.65:
+        return 'High'
+    elif score >= 0.35:
+        return 'Medium'
+    else:
+        return 'Low'
+
+df['risk_category'] = df['risk_score'].apply(risk_category)
+
+# ------------------------------------------------------------------
+# Risk Flags (pipe-delimited text for Tableau tooltip)
+# ------------------------------------------------------------------
+def build_flags(row):
+    flags = []
+    if row['budget_consumed_pct'] > 90:
+        flags.append('Budget Overrun Risk')
+    if row['days_overrun'] > 0:
+        flags.append('Timeline Delay')
+    if row['client_satisfaction_score'] < 3.5:
+        flags.append('Low CSAT')
+    if row['nps_score'] < 30:
+        flags.append('Low NPS')
+    if row['utilization_rate_pct'] < 75:
+        flags.append('Low Utilisation')
+    if not flags:
+        flags.append('No Flags')
+    return '|'.join(flags)
+
+df['risk_flags'] = df.apply(build_flags, axis=1)
+
+# Drop intermediate feature columns before output
+df.drop(columns=['budget_pct', 'util_gap', 'csat_gap', 'days_delayed', 'margin_gap'], inplace=True)
+
+Alteryx.write(df, 1)
+          </Script>
+          <NumOutputs>1</NumOutputs>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name>Python — Risk Scoring Engine</Name>
+          <DefaultAnnotationText>Weighted multi-factor risk score (budget 35%, schedule 25%, CSAT 20%, utilisation 10%, margin 10%) → risk_score, risk_category, risk_flags</DefaultAnnotationText>
+        </Annotation>
+      </Properties>
+    </Node>
+
+    <!-- ==================== FILTER: Isolate At-Risk / Critical Projects ==================== -->
+
+    <Node ToolID="10">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.AlteryxFilter.AlteryxFilter">
+        <Position x="1134" y="162" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <Expression>[risk_category] = "Critical" OR [risk_category] = "High"</Expression>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name>Filter — At-Risk Projects</Name>
+          <DefaultAnnotationText>TRUE output: Critical + High risk engagements routed to alert report | FALSE output: Low + Medium risk to standard output</DefaultAnnotationText>
+        </Annotation>
+      </Properties>
+    </Node>
+
+    <!-- ==================== OUTPUT: Main Analytics CSV (all projects) ==================== -->
+
+    <Node ToolID="11">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.DbFileOutput.DbFileOutput">
+        <Position x="1314" y="282" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <File>../data/processed/engagement_analytics_output.csv</File>
+          <FormatSpecificOptions>
+            <FirstRowData>False</FirstRowData>
+            <Delimeter>,</Delimeter>
+            <CodePage>28591</CodePage>
+            <WriteByteOrderMark>False</WriteByteOrderMark>
+          </FormatSpecificOptions>
+          <MaxRecords />
+          <FileFormat>0</FileFormat>
+          <MultiFile>False</MultiFile>
+          <AppendFile>False</AppendFile>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name>Output — Full Analytics Dataset</Name>
+          <DefaultAnnotationText>All 15 engagements with KPIs and risk scores → Tableau data source</DefaultAnnotationText>
+        </Annotation>
+      </Properties>
+    </Node>
+
+    <!-- ==================== OUTPUT: At-Risk Alert Report ==================== -->
+
+    <Node ToolID="12">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.DbFileOutput.DbFileOutput">
+        <Position x="1314" y="102" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <File>../data/processed/at_risk_projects_alert.csv</File>
+          <FormatSpecificOptions>
+            <FirstRowData>False</FirstRowData>
+            <Delimeter>,</Delimeter>
+            <CodePage>28591</CodePage>
+            <WriteByteOrderMark>False</WriteByteOrderMark>
+          </FormatSpecificOptions>
+          <MaxRecords />
+          <FileFormat>0</FileFormat>
+          <MultiFile>False</MultiFile>
+          <AppendFile>False</AppendFile>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name>Output — At-Risk Alert List</Name>
+          <DefaultAnnotationText>Critical and High risk projects only — distributed to engagement directors weekly</DefaultAnnotationText>
+        </Annotation>
+      </Properties>
+    </Node>
+
+  </Nodes>
+
+  <!-- ==================== CONNECTIONS ==================== -->
+
+  <Connections>
+    <!-- Timesheet Input → Summarise Timesheet -->
+    <Connection>
+      <Origin ToolID="1" connection="Output" />
+      <Destination ToolID="4" connection="Input" />
+    </Connection>
+    <!-- Summarise Timesheet → Formula Utilisation -->
+    <Connection>
+      <Origin ToolID="4" connection="Output" />
+      <Destination ToolID="5" connection="Input" />
+    </Connection>
+    <!-- Formula Utilisation → Join Multiple (Input 1) -->
+    <Connection>
+      <Origin ToolID="5" connection="Output" />
+      <Destination ToolID="7" connection="Input1" />
+    </Connection>
+    <!-- CRM Input → Join Multiple (Input 2) -->
+    <Connection>
+      <Origin ToolID="2" connection="Output" />
+      <Destination ToolID="7" connection="Input2" />
+    </Connection>
+    <!-- Resource Allocation Input → Summarise Resource Costs -->
+    <Connection>
+      <Origin ToolID="3" connection="Output" />
+      <Destination ToolID="6" connection="Input" />
+    </Connection>
+    <!-- Summarise Resource Costs → Join Multiple (Input 3) -->
+    <Connection>
+      <Origin ToolID="6" connection="Output" />
+      <Destination ToolID="7" connection="Input3" />
+    </Connection>
+    <!-- Join Multiple → Formula Financial KPIs -->
+    <Connection>
+      <Origin ToolID="7" connection="Output" />
+      <Destination ToolID="8" connection="Input" />
+    </Connection>
+    <!-- Formula Financial KPIs → Python Risk Scoring -->
+    <Connection>
+      <Origin ToolID="8" connection="Output" />
+      <Destination ToolID="9" connection="Input1" />
+    </Connection>
+    <!-- Python Risk Scoring → Filter At-Risk -->
+    <Connection>
+      <Origin ToolID="9" connection="Output1" />
+      <Destination ToolID="10" connection="Input" />
+    </Connection>
+    <!-- Filter TRUE (At-Risk) → Alert Report Output -->
+    <Connection>
+      <Origin ToolID="10" connection="True" />
+      <Destination ToolID="12" connection="Input" />
+    </Connection>
+    <!-- Filter FALSE (Healthy) → Full Analytics Output -->
+    <Connection>
+      <Origin ToolID="10" connection="False" />
+      <Destination ToolID="11" connection="Input" />
+    </Connection>
+    <!-- Python output also written directly to full CSV (all records) -->
+    <Connection>
+      <Origin ToolID="9" connection="Output1" />
+      <Destination ToolID="11" connection="Input" />
+    </Connection>
+  </Connections>
+
+  <!-- ==================== WORKFLOW METADATA ==================== -->
+
+  <Properties>
+    <Memory default="512" />
+    <GlobalRecordLimit value="0" />
+    <TempFiles default="C:\Users\Public\Documents\Alteryx\Engine" />
+    <Annotation on="True" includeToolName="False" />
+    <MetaInfo>
+      <Name>Engagement Analytics Workflow</Name>
+      <Description>Integrates timesheet, CRM and resource allocation data to produce engagement-level KPIs and predictive risk scores for the Client Engagement Analytics dashboard.</Description>
+      <RootToolName />
+      <ToolVersion>2022.1.0.41664</ToolVersion>
+      <ToolInDb>False</ToolInDb>
+      <CategoryCsv>Data Integration, Analytics</CategoryCsv>
+      <SearchTags>engagement, risk, utilisation, CRM, timesheet, resource</SearchTags>
+      <Author>Deloitte Consulting Analytics Team</Author>
+      <Company>Deloitte LLP</Company>
+      <Copyright>2024</Copyright>
+      <DescriptionLink actual="" displayed="" />
+      <Example>
+        <Description>Run this workflow weekly to refresh the Tableau dashboard data source. Outputs two files:
+1. engagement_analytics_output.csv — all 15 engagements with full KPIs (Tableau primary source)
+2. at_risk_projects_alert.csv — Critical/High risk engagements only (distributed to directors)</Description>
+      </Example>
+    </MetaInfo>
+  </Properties>
+
+</AlteryxDocument>

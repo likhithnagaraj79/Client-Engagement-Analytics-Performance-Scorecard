@@ -1,0 +1,635 @@
+<?xml version='1.0' encoding='utf-8' ?>
+
+<!-- =====================================================================
+     Deloitte Client Engagement Analytics & Performance Scorecard
+     Tableau Workbook  —  engagement_dashboard.twb
+     Author  : Deloitte Consulting Analytics Team
+     Created : 2024-01-22
+     Version : Tableau Desktop 2023.3
+
+     Data Source : ../data/processed/engagement_analytics_output.csv
+
+     Sheets  : 1. Utilisation Heatmap
+               2. Budget vs Actual (Bullet Chart)
+               3. Profitability vs Client Satisfaction (Scatter)
+               4. Project Timeline (Gantt Chart)
+               5. Risk Score Summary (KPI Cards)
+
+     Dashboards : Executive Overview
+                  Engagement Deep-Dive
+
+     Story      : Consulting Performance Insights Q1 2024
+===================================================================== -->
+
+<workbook source-build='2023.3.0.0' source-platform='mac' version='18.1'
+          xmlns:user='http://www.tableausoftware.com/xml/user'>
+
+  <!-- ================================================================
+       PREFERENCES
+  ================================================================ -->
+  <preferences>
+    <color-palette name='Deloitte Green' type='regular'>
+      <color>#86BC25</color>
+      <color>#00A3AD</color>
+      <color>#012169</color>
+      <color>#DA291C</color>
+      <color>#FFCD00</color>
+      <color>#43B02A</color>
+      <color>#0076A8</color>
+      <color>#62B5E5</color>
+    </color-palette>
+  </preferences>
+
+  <!-- ================================================================
+       DATA SOURCE
+  ================================================================ -->
+  <datasources>
+    <datasource caption='Engagement Analytics' name='engagement_analytics'
+                version='18.1'>
+      <connection class='textscan' filename='../data/processed/engagement_analytics_output.csv'
+                  locale='en_US' separator=',' >
+        <relation name='engagement_analytics_output.csv' table='[engagement_analytics_output#csv]'
+                  type='table' />
+      </connection>
+
+      <!-- ---- Column Metadata ---- -->
+      <column datatype='string'  name='[engagement_id]'              role='dimension' type='nominal' />
+      <column datatype='string'  name='[project_name]'               role='dimension' type='nominal' />
+      <column datatype='string'  name='[client_name]'                role='dimension' type='nominal' />
+      <column datatype='string'  name='[industry]'                   role='dimension' type='nominal' />
+      <column datatype='string'  name='[service_line]'               role='dimension' type='nominal' />
+      <column datatype='string'  name='[engagement_manager]'         role='dimension' type='nominal' />
+      <column datatype='date'    name='[start_date]'                  role='dimension' type='quantitative' />
+      <column datatype='date'    name='[planned_end_date]'            role='dimension' type='quantitative' />
+      <column datatype='date'    name='[revised_end_date]'            role='dimension' type='quantitative' />
+      <column datatype='string'  name='[status]'                     role='dimension' type='nominal' />
+      <column datatype='real'    name='[budget_usd]'                  role='measure'   type='quantitative' default-format='c0' />
+      <column datatype='real'    name='[contracted_revenue_usd]'      role='measure'   type='quantitative' default-format='c0' />
+      <column datatype='real'    name='[invoiced_to_date_usd]'        role='measure'   type='quantitative' default-format='c0' />
+      <column datatype='real'    name='[total_cost_to_date_usd]'      role='measure'   type='quantitative' default-format='c0' />
+      <column datatype='real'    name='[total_billable_hours]'        role='measure'   type='quantitative' />
+      <column datatype='real'    name='[total_non_billable_hours]'    role='measure'   type='quantitative' />
+      <column datatype='real'    name='[total_hours]'                 role='measure'   type='quantitative' />
+      <column datatype='real'    name='[utilization_rate_pct]'        role='measure'   type='quantitative' default-format='p0' />
+      <column datatype='real'    name='[budget_consumed_pct]'         role='measure'   type='quantitative' default-format='p0' />
+      <column datatype='integer' name='[days_overrun]'                role='measure'   type='quantitative' />
+      <column datatype='real'    name='[profit_margin_pct]'           role='measure'   type='quantitative' default-format='p0' />
+      <column datatype='real'    name='[client_satisfaction_score]'   role='measure'   type='quantitative' />
+      <column datatype='integer' name='[nps_score]'                   role='measure'   type='quantitative' />
+      <column datatype='string'  name='[account_tier]'               role='dimension' type='nominal' />
+      <column datatype='integer' name='[total_consultants]'           role='measure'   type='quantitative' />
+      <column datatype='real'    name='[avg_bill_rate_usd]'           role='measure'   type='quantitative' default-format='c0' />
+      <column datatype='real'    name='[forecast_total_cost_usd]'     role='measure'   type='quantitative' default-format='c0' />
+      <column datatype='real'    name='[forecast_total_revenue_usd]'  role='measure'   type='quantitative' default-format='c0' />
+      <column datatype='real'    name='[forecast_profit_margin_pct]'  role='measure'   type='quantitative' default-format='p0' />
+      <column datatype='real'    name='[risk_score]'                  role='measure'   type='quantitative' />
+      <column datatype='string'  name='[risk_category]'              role='dimension' type='nominal' />
+      <column datatype='string'  name='[risk_flags]'                 role='dimension' type='nominal' />
+
+      <!-- ================================================================
+           CALCULATED FIELDS
+      ================================================================ -->
+
+      <!-- Utilisation % (formatted for display) -->
+      <column caption='Utilisation %' datatype='real' name='[Calc_Utilisation]'
+              role='measure' type='quantitative' default-format='p1'>
+        <calculation class='tableau'
+          formula='[total_billable_hours] / NULLIF([total_hours], 0)' />
+      </column>
+
+      <!-- Profit Margin % (formatted) -->
+      <column caption='Profit Margin %' datatype='real' name='[Calc_ProfitMargin]'
+              role='measure' type='quantitative' default-format='p1'>
+        <calculation class='tableau'
+          formula='([forecast_total_revenue_usd] - [forecast_total_cost_usd]) / NULLIF([forecast_total_revenue_usd], 0)' />
+      </column>
+
+      <!-- Budget Remaining ($) -->
+      <column caption='Budget Remaining ($)' datatype='real' name='[Calc_BudgetRemaining]'
+              role='measure' type='quantitative' default-format='c0'>
+        <calculation class='tableau'
+          formula='[budget_usd] - [forecast_total_cost_usd]' />
+      </column>
+
+      <!-- Revenue vs Budget Gap -->
+      <column caption='Revenue vs Budget Gap ($)' datatype='real' name='[Calc_RevBudgetGap]'
+              role='measure' type='quantitative' default-format='c0'>
+        <calculation class='tableau'
+          formula='[contracted_revenue_usd] - [budget_usd]' />
+      </column>
+
+      <!-- Risk Traffic Light (for colour encoding) -->
+      <column caption='Risk Traffic Light' datatype='string' name='[Calc_RiskLight]'
+              role='dimension' type='nominal'>
+        <calculation class='tableau'
+          formula='IF [risk_category] = "Critical" THEN "Red"
+                   ELSEIF [risk_category] = "High" THEN "Orange"
+                   ELSEIF [risk_category] = "Medium" THEN "Yellow"
+                   ELSE "Green" END' />
+      </column>
+
+      <!-- Is At Risk (boolean for filter/highlight) -->
+      <column caption='Is At Risk?' datatype='boolean' name='[Calc_IsAtRisk]'
+              role='dimension' type='nominal'>
+        <calculation class='tableau'
+          formula='[risk_category] = "High" OR [risk_category] = "Critical"' />
+      </column>
+
+      <!-- Delivery Status Label -->
+      <column caption='Delivery Status' datatype='string' name='[Calc_DeliveryStatus]'
+              role='dimension' type='nominal'>
+        <calculation class='tableau'
+          formula='IF [days_overrun] = 0 THEN "On Schedule"
+                   ELSEIF [days_overrun] &lt;= 30 THEN "Slightly Delayed (&lt;=30d)"
+                   ELSEIF [days_overrun] &lt;= 90 THEN "Moderately Delayed (31-90d)"
+                   ELSE "Severely Delayed (&gt;90d)" END' />
+      </column>
+
+      <!-- Client Satisfaction Band -->
+      <column caption='CSAT Band' datatype='string' name='[Calc_CSATBand]'
+              role='dimension' type='nominal'>
+        <calculation class='tableau'
+          formula='IF [client_satisfaction_score] >= 4.5 THEN "Excellent (4.5+)"
+                   ELSEIF [client_satisfaction_score] >= 3.5 THEN "Good (3.5–4.4)"
+                   ELSEIF [client_satisfaction_score] >= 2.5 THEN "Needs Attention (2.5–3.4)"
+                   ELSE "Critical (&lt;2.5)" END' />
+      </column>
+
+      <!-- Gantt bar length (days duration) -->
+      <column caption='Gantt Duration (Days)' datatype='integer' name='[Calc_GanttDuration]'
+              role='measure' type='quantitative'>
+        <calculation class='tableau'
+          formula='DATEDIFF("day", [start_date], [revised_end_date])' />
+      </column>
+
+      <!-- NPS Band -->
+      <column caption='NPS Band' datatype='string' name='[Calc_NPSBand]'
+              role='dimension' type='nominal'>
+        <calculation class='tableau'
+          formula='IF [nps_score] >= 70 THEN "Promoter (70+)"
+                   ELSEIF [nps_score] >= 0 THEN "Passive (0–69)"
+                   ELSE "Detractor (&lt;0)" END' />
+      </column>
+
+      <!-- ================================================================
+           PARAMETERS
+      ================================================================ -->
+
+      <!-- Risk Threshold Parameter -->
+      <column caption='Risk Score Threshold' datatype='real' name='[Param_RiskThreshold]'
+              param-domain-type='range' role='measure' type='quantitative' value='0.65'>
+        <range granularity='0.01' max='1.0' min='0.0' />
+      </column>
+
+      <!-- Utilisation Target Parameter -->
+      <column caption='Utilisation Target %' datatype='real' name='[Param_UtilTarget]'
+              param-domain-type='range' role='measure' type='quantitative' value='85'>
+        <range granularity='1' max='100' min='60' />
+      </column>
+
+      <!-- Budget Alert Threshold -->
+      <column caption='Budget Alert % Threshold' datatype='real' name='[Param_BudgetAlert]'
+              param-domain-type='range' role='measure' type='quantitative' value='90'>
+        <range granularity='1' max='100' min='50' />
+      </column>
+
+    </datasource>
+  </datasources>
+
+  <!-- ================================================================
+       WORKSHEETS
+  ================================================================ -->
+  <worksheets>
+
+    <!-- ---- 1. Utilisation Heatmap ---- -->
+    <worksheet name='1. Utilisation Heatmap'>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Engagement Analytics' name='engagement_analytics' />
+          </datasources>
+          <filter class='categorical' column='[engagement_analytics].[industry]'>
+            <groupfilter function='level-members' level='[industry]' />
+          </filter>
+          <slices>
+            <column>[engagement_analytics].[industry]</column>
+          </slices>
+          <rows>
+            <column>[engagement_analytics].[engagement_manager]</column>
+          </rows>
+          <cols>
+            <column>[engagement_analytics].[project_name]</column>
+          </cols>
+          <marks class='square'>
+            <mark class='color'>
+              <column>[engagement_analytics].[Calc_Utilisation]</column>
+              <encoding>
+                <color palette='green-blue-white-diverging' reversed='false' type='quantitative'>
+                  <range max='1.0' min='0.5' />
+                </color>
+              </encoding>
+            </mark>
+            <mark class='size'>
+              <column>[engagement_analytics].[total_consultants]</column>
+            </mark>
+            <mark class='label'>
+              <column>[engagement_analytics].[Calc_Utilisation]</column>
+            </mark>
+          </marks>
+        </view>
+        <style>
+          <style-rule element='view'>
+            <encoding attr='title' value='Resource Utilisation by Engagement Manager and Project' />
+          </style-rule>
+        </style>
+      </table>
+    </worksheet>
+
+    <!-- ---- 2. Budget vs Actual (Bullet Chart) ---- -->
+    <worksheet name='2. Budget vs Actual'>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Engagement Analytics' name='engagement_analytics' />
+          </datasources>
+          <rows>
+            <column>[engagement_analytics].[project_name]</column>
+          </rows>
+          <cols>
+            <column>[engagement_analytics].[forecast_total_cost_usd]</column>
+          </cols>
+          <marks class='bar'>
+            <mark class='color'>
+              <column>[engagement_analytics].[Calc_RiskLight]</column>
+            </mark>
+            <mark class='detail'>
+              <column>[engagement_analytics].[budget_usd]</column>
+            </mark>
+            <mark class='detail'>
+              <column>[engagement_analytics].[risk_flags]</column>
+            </mark>
+          </marks>
+          <!-- Reference line at budget_usd to create bullet effect -->
+          <panes>
+            <pane>
+              <view>
+                <datasource-dependencies datasource='engagement_analytics'>
+                  <column>[forecast_total_cost_usd]</column>
+                  <column>[budget_usd]</column>
+                </datasource-dependencies>
+              </view>
+              <mark class='bar' />
+              <encodings>
+                <color column='[engagement_analytics].[Calc_RiskLight]' />
+              </encodings>
+            </pane>
+          </panes>
+        </view>
+        <style>
+          <style-rule element='view'>
+            <encoding attr='title' value='Forecast Cost vs Budget by Engagement (Bullet Chart)' />
+          </style-rule>
+        </style>
+      </table>
+    </worksheet>
+
+    <!-- ---- 3. Profitability vs Client Satisfaction (Scatter) ---- -->
+    <worksheet name='3. Profitability vs CSAT'>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Engagement Analytics' name='engagement_analytics' />
+          </datasources>
+          <cols>
+            <column>[engagement_analytics].[client_satisfaction_score]</column>
+          </cols>
+          <rows>
+            <column>[engagement_analytics].[Calc_ProfitMargin]</column>
+          </rows>
+          <marks class='circle'>
+            <mark class='color'>
+              <column>[engagement_analytics].[risk_category]</column>
+              <encoding>
+                <color palette='Deloitte Green' />
+              </encoding>
+            </mark>
+            <mark class='size'>
+              <column>[engagement_analytics].[contracted_revenue_usd]</column>
+            </mark>
+            <mark class='label'>
+              <column>[engagement_analytics].[engagement_id]</column>
+            </mark>
+            <mark class='detail'>
+              <column>[engagement_analytics].[project_name]</column>
+            </mark>
+            <mark class='detail'>
+              <column>[engagement_analytics].[client_name]</column>
+            </mark>
+            <mark class='detail'>
+              <column>[engagement_analytics].[risk_score]</column>
+            </mark>
+            <mark class='detail'>
+              <column>[engagement_analytics].[risk_flags]</column>
+            </mark>
+          </marks>
+          <!-- Reference lines at threshold -->
+          <panes>
+            <pane>
+              <view>
+                <datasource-dependencies datasource='engagement_analytics'>
+                  <column>[client_satisfaction_score]</column>
+                  <column>[Calc_ProfitMargin]</column>
+                </datasource-dependencies>
+              </view>
+            </pane>
+          </panes>
+        </view>
+        <style>
+          <style-rule element='view'>
+            <encoding attr='title' value='Profit Margin vs Client Satisfaction Score — Bubble Size = Revenue' />
+          </style-rule>
+        </style>
+      </table>
+    </worksheet>
+
+    <!-- ---- 4. Project Timeline (Gantt Chart) ---- -->
+    <worksheet name='4. Project Timelines'>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Engagement Analytics' name='engagement_analytics' />
+          </datasources>
+          <rows>
+            <column>[engagement_analytics].[project_name]</column>
+          </rows>
+          <cols>
+            <column>[engagement_analytics].[start_date]</column>
+          </cols>
+          <marks class='gantt-bar'>
+            <mark class='size'>
+              <column>[engagement_analytics].[Calc_GanttDuration]</column>
+            </mark>
+            <mark class='color'>
+              <column>[engagement_analytics].[Calc_DeliveryStatus]</column>
+              <encoding>
+                <color palette='traffic-light' />
+              </encoding>
+            </mark>
+            <mark class='detail'>
+              <column>[engagement_analytics].[planned_end_date]</column>
+            </mark>
+            <mark class='detail'>
+              <column>[engagement_analytics].[revised_end_date]</column>
+            </mark>
+            <mark class='detail'>
+              <column>[engagement_analytics].[days_overrun]</column>
+            </mark>
+            <mark class='detail'>
+              <column>[engagement_analytics].[engagement_manager]</column>
+            </mark>
+          </marks>
+        </view>
+        <style>
+          <style-rule element='view'>
+            <encoding attr='title' value='Engagement Timeline — Gantt View (Planned vs Revised End Dates)' />
+          </style-rule>
+        </style>
+      </table>
+    </worksheet>
+
+    <!-- ---- 5. Risk Score Summary (KPI Cards) ---- -->
+    <worksheet name='5. Risk Score Summary'>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Engagement Analytics' name='engagement_analytics' />
+          </datasources>
+          <rows>
+            <column>[engagement_analytics].[project_name]</column>
+          </rows>
+          <cols>
+            <column>[engagement_analytics].[risk_score]</column>
+          </cols>
+          <marks class='bar'>
+            <mark class='color'>
+              <column>[engagement_analytics].[risk_category]</column>
+              <encoding>
+                <color palette='traffic-light' />
+              </encoding>
+            </mark>
+            <mark class='label'>
+              <column>[engagement_analytics].[risk_flags]</column>
+            </mark>
+            <mark class='detail'>
+              <column>[engagement_analytics].[Calc_IsAtRisk]</column>
+            </mark>
+          </marks>
+          <filter class='quantitative' column='[engagement_analytics].[Param_RiskThreshold]'>
+            <min>0.0</min>
+            <max>1.0</max>
+          </filter>
+        </view>
+        <style>
+          <style-rule element='view'>
+            <encoding attr='title' value='Project Risk Scores — Colour Coded by Risk Category' />
+          </style-rule>
+        </style>
+      </table>
+    </worksheet>
+
+    <!-- ---- 6. Industry Breakdown ---- -->
+    <worksheet name='6. Industry Breakdown'>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Engagement Analytics' name='engagement_analytics' />
+          </datasources>
+          <rows>
+            <column>[engagement_analytics].[industry]</column>
+          </rows>
+          <cols>
+            <column>[engagement_analytics].[contracted_revenue_usd]</column>
+            <column>[engagement_analytics].[forecast_total_cost_usd]</column>
+          </cols>
+          <marks class='bar'>
+            <mark class='color'>
+              <column>[engagement_analytics].[service_line]</column>
+            </mark>
+          </marks>
+        </view>
+        <style>
+          <style-rule element='view'>
+            <encoding attr='title' value='Revenue and Cost by Industry' />
+          </style-rule>
+        </style>
+      </table>
+    </worksheet>
+
+  </worksheets>
+
+  <!-- ================================================================
+       DASHBOARDS
+  ================================================================ -->
+  <dashboards>
+
+    <!-- ---- Executive Overview Dashboard ---- -->
+    <dashboard name='Executive Overview'>
+      <size maxheight='2000' maxwidth='3000' minheight='600' minwidth='800' />
+      <zones>
+        <zone h='100000' id='1' type='layout-flow' w='100000' x='0' y='0'>
+          <zone h='15000' id='2' type='title' w='100000' x='0' y='0'>
+            <zone-style>
+              <format attr='background-color' value='#012169' />
+              <format attr='font-color' value='#FFFFFF' />
+              <format attr='font-size' value='18' />
+              <format attr='font-weight' value='bold' />
+            </zone-style>
+          </zone>
+          <zone h='42500' id='3' type='layout-flow' w='100000' x='0' y='15000'>
+            <zone h='42500' id='4' name='5. Risk Score Summary' type='worksheet'
+                  w='50000' x='0' y='15000' />
+            <zone h='42500' id='5' name='3. Profitability vs CSAT' type='worksheet'
+                  w='50000' x='50000' y='15000' />
+          </zone>
+          <zone h='42500' id='6' type='layout-flow' w='100000' x='0' y='57500'>
+            <zone h='42500' id='7' name='2. Budget vs Actual' type='worksheet'
+                  w='50000' x='0' y='57500' />
+            <zone h='42500' id='8' name='1. Utilisation Heatmap' type='worksheet'
+                  w='50000' x='50000' y='57500' />
+          </zone>
+        </zone>
+      </zones>
+      <devicelayouts>
+        <devicelayout auto-generated='true' name='Phone'>
+          <size maxheight='2000' maxwidth='800' minheight='400' minwidth='320' />
+          <zones>
+            <zone h='100000' id='9' type='layout-flow' w='100000' x='0' y='0' />
+          </zones>
+        </devicelayout>
+      </devicelayouts>
+      <style />
+      <highlight>
+        <color-one-way>
+          <column>[engagement_analytics].[risk_category]</column>
+        </color-one-way>
+      </highlight>
+      <!-- Dashboard Action: Click Risk Score → filter all other views -->
+      <actions>
+        <action caption='Filter by Engagement' name='Action_FilterByEngagement'>
+          <source-sheet>5. Risk Score Summary</source-sheet>
+          <target-sheet>2. Budget vs Actual</target-sheet>
+          <target-sheet>3. Profitability vs CSAT</target-sheet>
+          <target-sheet>4. Project Timelines</target-sheet>
+          <target-sheet>1. Utilisation Heatmap</target-sheet>
+          <action-type>filter</action-type>
+          <source-field>[engagement_analytics].[engagement_id]</source-field>
+          <target-field>[engagement_analytics].[engagement_id]</target-field>
+          <run-action-on>select</run-action-on>
+          <clear-selection-value>Show all values</clear-selection-value>
+        </action>
+        <action caption='Highlight At-Risk Projects' name='Action_HighlightAtRisk'>
+          <source-sheet>5. Risk Score Summary</source-sheet>
+          <target-sheet>3. Profitability vs CSAT</target-sheet>
+          <action-type>highlight</action-type>
+          <source-field>[engagement_analytics].[risk_category]</source-field>
+          <target-field>[engagement_analytics].[risk_category]</target-field>
+        </action>
+      </actions>
+    </dashboard>
+
+    <!-- ---- Engagement Deep-Dive Dashboard ---- -->
+    <dashboard name='Engagement Deep-Dive'>
+      <size maxheight='2000' maxwidth='3000' minheight='600' minwidth='800' />
+      <zones>
+        <zone h='100000' id='10' type='layout-flow' w='100000' x='0' y='0'>
+          <zone h='15000' id='11' type='title' w='100000' x='0' y='0' />
+          <zone h='42500' id='12' type='layout-flow' w='100000' x='0' y='15000'>
+            <zone h='42500' id='13' name='4. Project Timelines' type='worksheet'
+                  w='60000' x='0' y='15000' />
+            <zone h='42500' id='14' name='6. Industry Breakdown' type='worksheet'
+                  w='40000' x='60000' y='15000' />
+          </zone>
+          <zone h='42500' id='15' name='1. Utilisation Heatmap' type='worksheet'
+                w='100000' x='0' y='57500' />
+        </zone>
+      </zones>
+      <actions>
+        <action caption='Drill Down to Engagement' name='Action_DrillDown'>
+          <source-sheet>4. Project Timelines</source-sheet>
+          <target-sheet>1. Utilisation Heatmap</target-sheet>
+          <action-type>filter</action-type>
+          <source-field>[engagement_analytics].[engagement_id]</source-field>
+          <target-field>[engagement_analytics].[engagement_id]</target-field>
+          <run-action-on>select</run-action-on>
+        </action>
+      </actions>
+    </dashboard>
+
+  </dashboards>
+
+  <!-- ================================================================
+       STORY
+  ================================================================ -->
+  <stories>
+    <story name='Consulting Performance Insights Q1 2024'>
+      <size height='900' width='1400' />
+      <story-points>
+
+        <story-point caption='01 — At-Risk Snapshot' nav-color='#DA291C'>
+          <annotation>
+            As of January 2024, 6 of 15 active engagements are flagged High or Critical risk.
+            ENG-011 (LambdaGov ERP) and ENG-005 (EpsilonMfg) are the most critical — both
+            showing budget over-consumption above 50% with severe timeline delays exceeding
+            90 days. Immediate executive intervention is recommended.
+          </annotation>
+          <dashboard name='Executive Overview' />
+        </story-point>
+
+        <story-point caption='02 — Resource Utilisation' nav-color='#86BC25'>
+          <annotation>
+            Portfolio-wide utilisation averages 92.1%. ENG-005 (EpsilonMfg) is the outlier
+            at 68.8% — skills mismatch identified in resource allocation data.
+            Three engagements (GammaTech, ThetaRetail, XiAuto) are operating at or near
+            100% utilisation, creating capacity risk for any scope changes.
+          </annotation>
+          <dashboard name='Engagement Deep-Dive' />
+        </story-point>
+
+        <story-point caption='03 — Profitability Analysis' nav-color='#0076A8'>
+          <annotation>
+            Average forecast profit margin is 43.8% — in line with the 40% target.
+            High-margin performers: IotaFinance M&amp;A (46.8%), XiAuto EV (47.1%).
+            Margin compression on DeltaHealth (34.4%) and EpsilonMfg (34.0%) is driven by
+            non-billable hour escalation and delayed deliverables triggering write-offs.
+          </annotation>
+          <dashboard name='Executive Overview' />
+        </story-point>
+
+        <story-point caption='04 — Client Satisfaction' nav-color='#FFCD00'>
+          <annotation>
+            Four engagements score below 3.5 CSAT: LambdaGov (2.6), EpsilonMfg (2.8),
+            BetaBank (3.1), KappaInsurance (3.3). These clients have the lowest NPS scores
+            and represent $4.15M in contracted revenue — a significant renewal risk.
+            Recommend dedicated client recovery plans for each.
+          </annotation>
+          <dashboard name='Executive Overview' />
+        </story-point>
+
+        <story-point caption='05 — Recommended Actions' nav-color='#012169'>
+          <annotation>
+            Three priority actions for leadership:
+            1. ESCALATE: LambdaGov ERP — issue change request to adjust scope and timeline.
+               Assign senior partner as executive sponsor immediately.
+            2. INTERVENE: EpsilonMfg Supply Chain — deploy additional senior resources to
+               bridge skills gap and recover schedule by Q2.
+            3. STABILISE: BetaBank Risk Framework — schedule client satisfaction recovery
+               workshop; review revised milestone plan with client steering committee.
+          </annotation>
+          <dashboard name='Executive Overview' />
+        </story-point>
+
+      </story-points>
+    </story>
+  </stories>
+
+</workbook>

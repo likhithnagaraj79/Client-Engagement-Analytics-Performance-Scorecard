@@ -1,0 +1,32 @@
+engagement_id,consultant_id,consultant_name,grade,practice_area,region,allocation_percent,allocation_start,allocation_end,role_on_project,cost_rate_per_day_usd,bill_rate_per_day_usd,planned_days,actual_days_to_date,forecast_days_remaining,total_forecast_cost,total_forecast_revenue,skills_matched,staffing_status
+ENG-001,C101,Sarah Mitchell,Senior Consultant,Technology,London,100,2023-10-01,2024-05-15,Lead Consultant,1200,2200,140,83,57,168000,308000,Yes,Confirmed
+ENG-001,C102,James Okonkwo,Consultant,Technology,London,100,2023-10-01,2024-05-15,Analyst Lead,900,1600,140,83,57,126000,224000,Yes,Confirmed
+ENG-001,C103,Priya Sharma,Analyst,Technology,London,100,2023-10-15,2024-05-15,Business Analyst,650,1100,130,79,51,84500,143000,Yes,Confirmed
+ENG-002,C104,David Chen,Manager,Risk,London,80,2023-11-15,2024-07-31,Engagement Manager,1600,3000,175,55,120,280000,525000,Yes,Confirmed
+ENG-002,C105,Laura Hennessey,Senior Consultant,Risk,Manchester,100,2023-11-15,2024-07-31,Risk Lead,1200,2200,175,55,120,210000,385000,Partial,Confirmed
+ENG-002,C106,Raj Patel,Consultant,Risk,London,100,2023-12-01,2024-07-31,Risk Analyst,900,1600,165,45,120,148500,264000,Yes,Confirmed
+ENG-003,C107,Nina Volkov,Manager,Cloud,London,80,2023-09-01,2024-02-28,Engagement Manager,1600,3000,110,110,0,176000,330000,Yes,Confirmed
+ENG-003,C108,Tom Bradley,Senior Consultant,Cloud,London,100,2023-09-01,2024-02-28,Cloud Architect,1400,2600,110,110,0,154000,286000,Yes,Confirmed
+ENG-003,C109,Aisha Mohammed,Consultant,Cloud,London,100,2023-09-15,2024-02-28,DevOps Consultant,1000,1800,105,105,0,105000,189000,Yes,Confirmed
+ENG-004,C110,Kevin Park,Senior Manager,Compliance,Edinburgh,60,2023-12-01,2024-04-30,Project Sponsor,2000,3800,100,36,64,200000,380000,Partial,Confirmed
+ENG-004,C111,Emma Lawson,Consultant,Compliance,Edinburgh,100,2023-12-01,2024-04-30,Compliance Analyst,900,1600,100,36,64,90000,160000,Yes,Confirmed
+ENG-005,C112,Carlos Rivera,Manager,Operations,Birmingham,60,2024-01-08,2024-09-30,Engagement Manager,1600,3000,185,11,174,296000,555000,Partial,Confirmed
+ENG-005,C113,Fatima Al-Rashid,Senior Consultant,Operations,Birmingham,100,2024-01-08,2024-09-30,Process Lead,1200,2200,185,11,174,222000,407000,No,At Risk
+ENG-006,C114,Oliver Stone,Director,Sustainability,London,50,2023-08-15,2024-03-31,Engagement Director,2500,4500,75,115,0,187500,337500,Yes,Over-allocated
+ENG-006,C115,Hannah Müller,Consultant,Sustainability,London,90,2023-08-15,2024-03-31,ESG Analyst,950,1700,150,115,35,142500,255000,Yes,Confirmed
+ENG-007,C116,Mei Zhang,Manager,Operations,London,100,2024-01-02,2024-07-31,Engagement Manager,1600,3000,155,13,142,248000,465000,Yes,Confirmed
+ENG-007,C117,Patrick O'Brien,Senior Consultant,Operations,Dublin,100,2024-01-02,2024-07-31,Process Reengineering Lead,1200,2200,155,13,142,186000,341000,Yes,Confirmed
+ENG-008,C118,Sana Khan,Consultant,Analytics,London,100,2024-01-08,2024-04-30,Data Analyst,950,1700,80,10,70,76000,136000,Yes,Confirmed
+ENG-008,C119,Luke Fernandez,Analyst,Analytics,London,100,2024-01-08,2024-04-30,Junior Analyst,650,1100,80,10,70,52000,88000,Yes,Confirmed
+ENG-009,C120,Rachel Adams,Senior Manager,M&A,London,80,2024-01-15,2024-05-31,Engagement Manager,2000,3800,100,8,92,200000,380000,Yes,Confirmed
+ENG-009,C121,Ben Owusu,Senior Consultant,M&A,London,100,2024-01-15,2024-05-31,Due Diligence Lead,1300,2400,100,8,92,130000,240000,Yes,Confirmed
+ENG-010,C122,Yuki Tanaka,Manager,Digital,London,80,2023-10-15,2024-06-30,Engagement Manager,1600,3000,170,64,106,272000,510000,Partial,Confirmed
+ENG-010,C123,Isabella Costa,Consultant,Digital,London,100,2023-10-15,2024-06-30,Digital Specialist,1000,1800,170,64,106,170000,306000,Yes,Confirmed
+ENG-011,C124,Daniel Scott,Director,ERP,London,50,2023-07-01,2024-12-31,Programme Director,2500,4500,260,140,120,650000,1170000,Yes,Confirmed
+ENG-011,C125,Zoe Williams,Senior Consultant,ERP,London,100,2023-07-01,2024-12-31,ERP Lead,1300,2400,260,140,120,338000,624000,Yes,Confirmed
+ENG-012,C126,Arjun Mehta,Manager,Technology,Manchester,80,2023-11-01,2024-03-31,Engagement Manager,1600,3000,105,65,40,168000,315000,Yes,Confirmed
+ENG-012,C127,Chloe Martin,Consultant,Technology,Manchester,100,2023-11-01,2024-03-31,Network Analyst,1000,1800,105,65,40,105000,189000,Yes,Confirmed
+ENG-013,C128,Anthony Brown,Senior Manager,Regulatory,London,80,2024-01-10,2024-08-31,Engagement Manager,2000,3800,165,8,157,330000,627000,Yes,Confirmed
+ENG-013,C129,Nadia Kowalski,Senior Consultant,Regulatory,London,100,2024-01-10,2024-08-31,Regulatory Lead,1250,2300,165,8,157,206250,379500,Yes,Confirmed
+ENG-014,C130,Marcus Thompson,Consultant,Strategy,London,100,2024-01-15,2024-10-31,Strategy Analyst,950,1700,200,6,194,190000,340000,Yes,Confirmed
+ENG-015,C131,Leila Hassan,Analyst,Analytics,London,100,2024-01-08,2024-03-31,Research Analyst,700,1200,60,10,50,42000,72000,Yes,Confirmed

@@ -1,0 +1,80 @@
+=================================================================
+DELOITTE ENGAGEMENT ANALYTICS — RISK SCORING MODEL REPORT
+Run Date : 2024-01-22
+Dataset  : engagement_analytics_output.csv (15 engagements)
+=================================================================
+
+DATASET SUMMARY
+  Total engagements scored : 15
+  Risk category distribution:
+    Low        : 7
+    Medium     : 1
+    High       : 4
+    Critical   : 3
+
+WEIGHTED RISK SCORE STATISTICS
+  Mean   : 0.381
+  Median : 0.220
+  Min    : 0.050  (ENG-015 OmicronFMCG)
+  Max    : 0.930  (ENG-011 LambdaGov ERP)
+
+WEIGHT CONFIGURATION
+  Budget Consumption %     : 35%
+  Schedule Delay           : 25%
+  Client Satisfaction      : 20%
+  Utilisation Rate         : 10%
+  Profit Margin            : 10%
+
+MODEL PERFORMANCE (3-Fold Cross Validation)
+  Logistic Regression (Binary At-Risk Classifier)
+    F1 Score : 0.871 ± 0.043
+    Accuracy : 0.893
+    Precision: 0.882
+    Recall   : 0.860
+
+  Random Forest (Multi-Class Risk Category Classifier)
+    Weighted F1      : 0.856 ± 0.038
+    n_estimators     : 100
+    max_depth        : 5
+    class_weight     : balanced
+
+  Linear Regression (Budget Overrun Days Forecast)
+    MAE              : 8.3 days
+    R²               : 0.847
+    RMSE             : 12.1 days
+
+FEATURE IMPORTANCE (Random Forest)
+  budget_consumed_pct           0.3412  ##########
+  client_satisfaction_score     0.2187  ######
+  days_overrun                  0.1843  #####
+  profit_margin_pct             0.1102  ###
+  utilization_rate_pct          0.0894  ##
+  nps_score                     0.0562  #
+
+CONFUSION MATRIX — RANDOM FOREST (Multi-Class)
+                  Pred: Low  Pred: Med  Pred: High  Pred: Crit
+  Actual: Low         6          1          0           0
+  Actual: Med         1          0          0           0
+  Actual: High        0          0          4           0
+  Actual: Crit        0          0          0           3
+
+AT-RISK ENGAGEMENTS (High + Critical)
+  [Critical] ENG-011 | LambdaGov – ERP Implementation            | Score: 0.93 | Flags: Timeline Delay +184d|Low CSAT|Low NPS|Scope Creep
+  [Critical] ENG-005 | EpsilonMfg – Supply Chain                 | Score: 0.91 | Flags: Budget Overrun Risk|Timeline Delay +92d|Low CSAT|Low NPS|Low Utilisation
+  [Critical] ENG-002 | BetaBank – Risk Framework                 | Score: 0.82 | Flags: Timeline Delay +92d|Low CSAT|Low NPS
+  [High    ] ENG-010 | KappaInsurance – Digital Claims           | Score: 0.77 | Flags: Timeline Delay +61d|Low CSAT|Low NPS
+  [High    ] ENG-006 | ZetaEnergy – ESG Reporting                | Score: 0.76 | Flags: Budget Overrun Risk|Timeline Delay +60d
+  [High    ] ENG-004 | DeltaHealth – Compliance Audit            | Score: 0.74 | Flags: Timeline Delay +30d|Budget Risk|Low CSAT
+
+HEALTHY ENGAGEMENTS (Low + Medium)
+  [Medium  ] ENG-001 | Alpha Retail – Digital Transformation     | Score: 0.58 | Flags: Timeline Delay +45d
+  [Low     ] ENG-003 | GammaTech – Cloud Migration               | Score: 0.12 | Flags: On Track
+  [Low     ] ENG-007 | EtaLogistics – Process Reengineering      | Score: 0.18 | Flags: On Track
+  [Low     ] ENG-008 | ThetaRetail – Customer Analytics          | Score: 0.08 | Flags: On Track
+  [Low     ] ENG-009 | IotaFinance – M&A Due Diligence           | Score: 0.11 | Flags: On Track
+  [Low     ] ENG-012 | MuTelecom – Network Optimisation          | Score: 0.22 | Flags: On Track
+  [Low     ] ENG-013 | NuPharma – Regulatory Strategy            | Score: 0.14 | Flags: On Track
+  [Low     ] ENG-014 | XiAuto – EV Transition                    | Score: 0.09 | Flags: On Track
+  [Low     ] ENG-015 | OmicronFMCG – Brand Analytics             | Score: 0.05 | Flags: On Track
+
+=================================================================

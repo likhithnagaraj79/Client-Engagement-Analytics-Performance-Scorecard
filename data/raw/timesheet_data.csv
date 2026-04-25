@@ -1,0 +1,70 @@
+engagement_id,project_name,consultant_id,consultant_name,grade,week_ending,billable_hours,non_billable_hours,total_hours,task_category,approved
+ENG-001,Alpha Retail – Digital Transformation,C101,Sarah Mitchell,Senior Consultant,2024-01-07,38,2,40,Strategy,Yes
+ENG-001,Alpha Retail – Digital Transformation,C102,James Okonkwo,Consultant,2024-01-07,36,4,40,Analysis,Yes
+ENG-001,Alpha Retail – Digital Transformation,C103,Priya Sharma,Analyst,2024-01-07,40,0,40,Analysis,Yes
+ENG-002,BetaBank – Risk Framework,C104,David Chen,Manager,2024-01-07,32,8,40,Management,Yes
+ENG-002,BetaBank – Risk Framework,C105,Laura Hennessey,Senior Consultant,2024-01-07,35,5,40,Delivery,Yes
+ENG-002,BetaBank – Risk Framework,C106,Raj Patel,Consultant,2024-01-07,30,10,40,Delivery,Yes
+ENG-003,GammaTech – Cloud Migration,C107,Nina Volkov,Manager,2024-01-07,38,2,40,Management,Yes
+ENG-003,GammaTech – Cloud Migration,C108,Tom Bradley,Senior Consultant,2024-01-07,36,4,40,Technical,Yes
+ENG-003,GammaTech – Cloud Migration,C109,Aisha Mohammed,Consultant,2024-01-07,40,0,40,Technical,Yes
+ENG-004,DeltaHealth – Compliance Audit,C110,Kevin Park,Senior Manager,2024-01-07,34,6,40,Management,Yes
+ENG-004,DeltaHealth – Compliance Audit,C111,Emma Lawson,Consultant,2024-01-07,38,2,40,Analysis,Yes
+ENG-005,EpsilonMfg – Supply Chain,C112,Carlos Rivera,Manager,2024-01-07,28,12,40,Management,Yes
+ENG-005,EpsilonMfg – Supply Chain,C113,Fatima Al-Rashid,Senior Consultant,2024-01-07,32,8,40,Delivery,Yes
+ENG-006,ZetaEnergy – ESG Reporting,C114,Oliver Stone,Director,2024-01-07,20,20,40,Management,Yes
+ENG-006,ZetaEnergy – ESG Reporting,C115,Hannah Müller,Consultant,2024-01-07,36,4,40,Research,Yes
+ENG-001,Alpha Retail – Digital Transformation,C101,Sarah Mitchell,Senior Consultant,2024-01-14,36,4,40,Strategy,Yes
+ENG-001,Alpha Retail – Digital Transformation,C102,James Okonkwo,Consultant,2024-01-14,38,2,40,Analysis,Yes
+ENG-001,Alpha Retail – Digital Transformation,C103,Priya Sharma,Analyst,2024-01-14,40,0,40,Analysis,Yes
+ENG-002,BetaBank – Risk Framework,C104,David Chen,Manager,2024-01-14,30,10,40,Management,Yes
+ENG-002,BetaBank – Risk Framework,C105,Laura Hennessey,Senior Consultant,2024-01-14,36,4,40,Delivery,Yes
+ENG-002,BetaBank – Risk Framework,C106,Raj Patel,Consultant,2024-01-14,28,12,40,Delivery,Yes
+ENG-003,GammaTech – Cloud Migration,C107,Nina Volkov,Manager,2024-01-14,36,4,40,Management,Yes
+ENG-003,GammaTech – Cloud Migration,C108,Tom Bradley,Senior Consultant,2024-01-14,38,2,40,Technical,Yes
+ENG-003,GammaTech – Cloud Migration,C109,Aisha Mohammed,Consultant,2024-01-14,40,0,40,Technical,Yes
+ENG-004,DeltaHealth – Compliance Audit,C110,Kevin Park,Senior Manager,2024-01-14,32,8,40,Management,Yes
+ENG-004,DeltaHealth – Compliance Audit,C111,Emma Lawson,Consultant,2024-01-14,36,4,40,Analysis,Yes
+ENG-005,EpsilonMfg – Supply Chain,C112,Carlos Rivera,Manager,2024-01-14,24,16,40,Management,Yes
+ENG-005,EpsilonMfg – Supply Chain,C113,Fatima Al-Rashid,Senior Consultant,2024-01-14,30,10,40,Delivery,Yes
+ENG-006,ZetaEnergy – ESG Reporting,C114,Oliver Stone,Director,2024-01-14,18,22,40,Management,Yes
+ENG-006,ZetaEnergy – ESG Reporting,C115,Hannah Müller,Consultant,2024-01-14,38,2,40,Research,Yes
+ENG-007,EtaLogistics – Process Reengineering,C116,Mei Zhang,Manager,2024-01-14,36,4,40,Management,Yes
+ENG-007,EtaLogistics – Process Reengineering,C117,Patrick O'Brien,Senior Consultant,2024-01-14,38,2,40,Delivery,Yes
+ENG-008,ThetaRetail – Customer Analytics,C118,Sana Khan,Consultant,2024-01-14,40,0,40,Analysis,Yes
+ENG-008,ThetaRetail – Customer Analytics,C119,Luke Fernandez,Analyst,2024-01-14,40,0,40,Analysis,Yes
+ENG-009,IotaFinance – M&A Due Diligence,C120,Rachel Adams,Senior Manager,2024-01-14,34,6,40,Management,Yes
+ENG-009,IotaFinance – M&A Due Diligence,C121,Ben Owusu,Senior Consultant,2024-01-14,36,4,40,Analysis,Yes
+ENG-010,KappaInsurance – Digital Claims,C122,Yuki Tanaka,Manager,2024-01-14,32,8,40,Management,Yes
+ENG-010,KappaInsurance – Digital Claims,C123,Isabella Costa,Consultant,2024-01-14,38,2,40,Delivery,Yes
+ENG-001,Alpha Retail – Digital Transformation,C101,Sarah Mitchell,Senior Consultant,2024-01-21,34,6,40,Strategy,Yes
+ENG-001,Alpha Retail – Digital Transformation,C102,James Okonkwo,Consultant,2024-01-21,40,0,40,Analysis,Yes
+ENG-001,Alpha Retail – Digital Transformation,C103,Priya Sharma,Analyst,2024-01-21,40,0,40,Analysis,Yes
+ENG-002,BetaBank – Risk Framework,C104,David Chen,Manager,2024-01-21,28,12,40,Management,Yes
+ENG-002,BetaBank – Risk Framework,C105,Laura Hennessey,Senior Consultant,2024-01-21,34,6,40,Delivery,Yes
+ENG-002,BetaBank – Risk Framework,C106,Raj Patel,Consultant,2024-01-21,26,14,40,Delivery,Yes
+ENG-003,GammaTech – Cloud Migration,C107,Nina Volkov,Manager,2024-01-21,38,2,40,Management,Yes
+ENG-003,GammaTech – Cloud Migration,C108,Tom Bradley,Senior Consultant,2024-01-21,40,0,40,Technical,Yes
+ENG-003,GammaTech – Cloud Migration,C109,Aisha Mohammed,Consultant,2024-01-21,40,0,40,Technical,Yes
+ENG-004,DeltaHealth – Compliance Audit,C110,Kevin Park,Senior Manager,2024-01-21,30,10,40,Management,Yes
+ENG-004,DeltaHealth – Compliance Audit,C111,Emma Lawson,Consultant,2024-01-21,34,6,40,Analysis,Yes
+ENG-005,EpsilonMfg – Supply Chain,C112,Carlos Rivera,Manager,2024-01-21,22,18,40,Management,Yes
+ENG-005,EpsilonMfg – Supply Chain,C113,Fatima Al-Rashid,Senior Consultant,2024-01-21,28,12,40,Delivery,Yes
+ENG-006,ZetaEnergy – ESG Reporting,C114,Oliver Stone,Director,2024-01-21,16,24,40,Management,Yes
+ENG-006,ZetaEnergy – ESG Reporting,C115,Hannah Müller,Consultant,2024-01-21,36,4,40,Research,Yes
+ENG-007,EtaLogistics – Process Reengineering,C116,Mei Zhang,Manager,2024-01-21,38,2,40,Management,Yes
+ENG-007,EtaLogistics – Process Reengineering,C117,Patrick O'Brien,Senior Consultant,2024-01-21,40,0,40,Delivery,Yes
+ENG-008,ThetaRetail – Customer Analytics,C118,Sana Khan,Consultant,2024-01-21,40,0,40,Analysis,Yes
+ENG-008,ThetaRetail – Customer Analytics,C119,Luke Fernandez,Analyst,2024-01-21,38,2,40,Analysis,Yes
+ENG-009,IotaFinance – M&A Due Diligence,C120,Rachel Adams,Senior Manager,2024-01-21,36,4,40,Management,Yes
+ENG-009,IotaFinance – M&A Due Diligence,C121,Ben Owusu,Senior Consultant,2024-01-21,38,2,40,Analysis,Yes
+ENG-010,KappaInsurance – Digital Claims,C122,Yuki Tanaka,Manager,2024-01-21,30,10,40,Management,Yes
+ENG-010,KappaInsurance – Digital Claims,C123,Isabella Costa,Consultant,2024-01-21,36,4,40,Delivery,Yes
+ENG-011,LambdaGov – ERP Implementation,C124,Daniel Scott,Director,2024-01-21,24,16,40,Management,Yes
+ENG-011,LambdaGov – ERP Implementation,C125,Zoe Williams,Senior Consultant,2024-01-21,36,4,40,Technical,Yes
+ENG-012,MuTelecom – Network Optimisation,C126,Arjun Mehta,Manager,2024-01-21,32,8,40,Management,Yes
+ENG-012,MuTelecom – Network Optimisation,C127,Chloe Martin,Consultant,2024-01-21,38,2,40,Technical,Yes
+ENG-013,NuPharma – Regulatory Strategy,C128,Anthony Brown,Senior Manager,2024-01-21,34,6,40,Strategy,Yes
+ENG-013,NuPharma – Regulatory Strategy,C129,Nadia Kowalski,Senior Consultant,2024-01-21,36,4,40,Delivery,Yes
+ENG-014,XiAuto – EV Transition,C130,Marcus Thompson,Consultant,2024-01-21,40,0,40,Analysis,Yes
+ENG-015,OmicronFMCG – Brand Analytics,C131,Leila Hassan,Analyst,2024-01-21,40,0,40,Research,Yes
